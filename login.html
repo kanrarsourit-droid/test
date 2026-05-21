@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bella Vista - Accedi al Portale (Access the restaurant dashboard).">
+  <title>Bella Vista | Accedi al Portale</title>
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Link parent stylesheet for core variables & styling -->
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ==========================================
+       LOGIN PAGE SPECIFIC LUXURY STYLE
+       ========================================== */
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #050507 0%, #0c0c10 100%);
+      padding: 20px;
+      position: relative;
+      overflow-x: hidden;
+    }
+    
+    /* Background decorative subtle lights */
+    body::before {
+      content: '';
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.03) 0%, transparent 70%);
+      top: -200px;
+      right: -100px;
+      z-index: 0;
+    }
+    
+    body::after {
+      content: '';
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.02) 0%, transparent 70%);
+      bottom: -300px;
+      left: -200px;
+      z-index: 0;
+    }
+
+    .auth-container {
+      width: 100%;
+      max-width: 480px;
+      position: relative;
+      z-index: 10;
+    }
+    
+    .auth-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(212, 175, 55, 0.15);
+      border-radius: var(--radius-md);
+      padding: 50px 40px;
+      box-shadow: var(--shadow-luxe);
+      text-align: center;
+      backdrop-filter: blur(15px);
+      transition: var(--transition-smooth);
+    }
+    
+    .auth-card:hover {
+      border-color: rgba(212, 175, 55, 0.35);
+      box-shadow: 0 25px 50px rgba(212, 175, 55, 0.05);
+    }
+    
+    .auth-logo {
+      margin-bottom: 35px;
+    }
+    
+    .auth-logo-main {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      letter-spacing: 2px;
+      color: var(--text-white);
+      display: block;
+      margin-bottom: 5px;
+    }
+    
+    .auth-logo-sub {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--gold-primary);
+      display: block;
+    }
+    
+    .auth-subtitle {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 35px;
+    }
+    
+    .auth-form-group {
+      position: relative;
+      margin-bottom: 25px;
+      text-align: left;
+    }
+    
+    .auth-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gold-primary);
+      display: block;
+      margin-bottom: 8px;
+    }
+    
+    .auth-input-wrapper {
+      position: relative;
+    }
+    
+    .auth-input {
+      width: 100%;
+      background: rgba(8, 8, 10, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+      padding-right: 45px; /* space for icon */
+      color: var(--text-white);
+      font-size: 0.9rem;
+      transition: var(--transition-fast);
+    }
+    
+    .auth-input:focus {
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.15);
+      background: rgba(8, 8, 10, 0.95);
+    }
+    
+    .auth-eye-btn {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 1rem;
+      padding: 5px;
+      transition: var(--transition-fast);
+    }
+    
+    .auth-eye-btn:hover {
+      color: var(--gold-primary);
+    }
+    
+    .auth-options {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 30px;
+      font-size: 0.8rem;
+    }
+    
+    .auth-forgot {
+      color: var(--text-muted);
+      transition: var(--transition-fast);
+    }
+    
+    .auth-forgot:hover {
+      color: var(--gold-primary);
+      text-decoration: underline;
+    }
+    
+    .auth-submit-btn {
+      width: 100%;
+      background: var(--gold-primary);
+      border: 1px solid var(--gold-primary);
+      color: #08080a;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      padding: 15px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      margin-bottom: 25px;
+    }
+    
+    .auth-submit-btn:hover {
+      background: transparent;
+      color: var(--gold-primary);
+      box-shadow: 0 5px 20px rgba(212, 175, 55, 0.2);
+    }
+    
+    .auth-footer-link {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    
+    .auth-footer-link a {
+      color: var(--gold-primary);
+      font-weight: 600;
+      transition: var(--transition-fast);
+    }
+    
+    .auth-footer-link a:hover {
+      text-decoration: underline;
+      color: var(--gold-light);
+    }
+    
+    /* Error display box */
+    .auth-error-box {
+      background: rgba(224, 79, 79, 0.15);
+      border: 1px solid #e04f4f;
+      border-radius: var(--radius-sm);
+      padding: 12px 15px;
+      color: #e56b6b;
+      font-size: 0.8rem;
+      margin-bottom: 25px;
+      text-align: left;
+      display: none;
+      align-items: center;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="auth-container">
+    <div class="auth-card" id="authCard">
+      
+      <!-- Premium logo branding header -->
+      <div class="auth-logo">
+        <a href="/" style="text-decoration: none;">
+          <span class="auth-logo-main">Bella Vista</span>
+          <span class="auth-logo-sub">Ristorante Italiano</span>
+        </a>
+      </div>
+      
+      <p class="auth-subtitle font-serif">Accedi al Portale — Access Your Account</p>
+      
+      <!-- Error Message Banner -->
+      <div class="auth-error-box" id="errorBox">
+        <i class="fas fa-exclamation-circle"></i>
+        <span id="errorMessage">Invalid credentials. Please try again.</span>
+      </div>
+      
+      <!-- Login Inputs Form -->
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        
+        <div class="auth-form-group">
+          <label class="auth-label" for="loginEmail">Email Address</label>
+          <div class="auth-input-wrapper">
+            <input type="email" id="loginEmail" class="auth-input" placeholder="e.g. guest@example.com" required>
+          </div>
+        </div>
+        
+        <div class="auth-form-group">
+          <label class="auth-label" for="loginPassword">Password</label>
+          <div class="auth-input-wrapper">
+            <input type="password" id="loginPassword" class="auth-input" placeholder="••••••••" required>
+            <button type="button" class="auth-eye-btn" onclick="togglePasswordVisibility('loginPassword', this)">
+              <i class="far fa-eye"></i>
+            </button>
+          </div>
+        </div>
+        
+        <div class="auth-options">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <input type="checkbox" id="rememberMe" style="accent-color: var(--gold-primary); cursor: pointer;">
+            <label for="rememberMe" style="color: var(--text-muted); cursor: pointer;">Remember me</label>
+          </div>
+          <a href="#" class="auth-forgot" onclick="alert('Forgot password flow is simulated. Please create a new account or sign in with admin@bellavista.com / admin.')">Forgot Password?</a>
+        </div>
+        
+        <button type="submit" class="auth-submit-btn" id="submitBtn">
+          Accedi (Sign In)
+        </button>
+        
+      </form>
+      
+      <p class="auth-footer-link">
+        New to Bella Vista? <a href="signup.html">Create an Account</a>
+      </p>
+      
+    </div>
+  </div>
+
+  <script>
+    // Toggle show/hide password visibility
+    function togglePasswordVisibility(fieldId, button) {
+      const field = document.getElementById(fieldId);
+      const icon = button.querySelector('i');
+      if (field.type === 'password') {
+        field.type = 'text';
+        icon.classList.remove('fa-eye');
+        icon.classList.add('fa-eye-slash');
+      } else {
+        field.type = 'password';
+        icon.classList.remove('fa-eye-slash');
+        icon.classList.add('fa-eye');
+      }
+    }
+
+    // Submit handler driving POST API requests
+    function handleLogin(event) {
+      event.preventDefault();
+      
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      const errorBox = document.getElementById('errorBox');
+      const errorMessage = document.getElementById('errorMessage');
+      const authCard = document.getElementById('authCard');
+      const submitBtn = document.getElementById('submitBtn');
+      
+      errorBox.style.display = 'none';
+      
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Authenticating...';
+      
+      fetch('/api/auth/login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ email, password })
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.success) {
+          // Success redirection based on role
+          if (data.user.role === 'admin') {
+            window.location.href = 'admin.html';
+          } else {
+            window.location.href = '/';
+          }
+        } else {
+          // Display error banner and shake card
+          errorMessage.textContent = data.error || 'Invalid credentials.';
+          errorBox.style.display = 'flex';
+          
+          authCard.style.animation = 'none';
+          setTimeout(() => {
+            authCard.style.animation = 'shake 0.4s ease';
+          }, 10);
+          
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Accedi (Sign In)';
+        }
+      })
+      .catch(error => {
+        console.error('Error during login:', error);
+        errorMessage.textContent = 'Failed to connect to authentication server.';
+        errorBox.style.display = 'flex';
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Accedi (Sign In)';
+      });
+    }
+
+    // CSS Dynamic Injection for Shake
+    const styleSheet = document.createElement('style');
+    styleSheet.textContent = `
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    `;
+    document.head.appendChild(styleSheet);
+  </script>
+</body>
+</html>

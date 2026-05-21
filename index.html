@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bella Vista - Experence the soul of traditional Italian fine dining combined with modern culinary artistry. Hand-crafted pasta, wood-fired specials, and a world-class wine cellar.">
+  <title>Bella Vista | Premium Italian Cuisine & Fine Dining</title>
+  
+  <!-- FontAwesome Icons for Luxury UI elements -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==========================================
+       HEADER & NAVIGATION
+       ========================================== -->
+  <header class="header" id="header">
+    <div class="container">
+      <a href="#" class="logo" id="logo">
+        <span class="logo-main">Bella Vista</span>
+        <span class="logo-sub">Ristorante Italiano</span>
+      </a>
+      
+      <nav class="nav-menu" id="navMenu">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">Our Story</a>
+        <a href="#menu" class="nav-link">La Carta</a>
+        <a href="#cellar" class="nav-link">Wine & Bar</a>
+        <a href="#reserve" class="nav-link nav-cta btn-luxe btn-primary">Book a Table</a>
+      </nav>
+      
+      <!-- Cart Icon Trigger with Count Bubble -->
+      <div class="cart-trigger" id="cartTrigger" aria-label="Open Cart">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="cart-count" id="cartCount">0</span>
+      </div>
+      
+      <div class="mobile-toggle" id="mobileToggle" aria-label="Toggle Navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       HERO SECTION
+       ========================================== -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <p class="hero-tagline">Authentic Italian Culinary Craft</p>
+      <h1 class="hero-title">
+        Bella Vista
+        <span>Tradition Meets Gastronomical Artistry</span>
+      </h1>
+      <p class="hero-desc">
+        Indulge in a premium gastronomic journey through Naples and Tuscany. Hand-rolled artisan pasta, imported truffles, and rare vintage Chiantis await your palate.
+      </p>
+      <div class="hero-btns">
+        <a href="#menu" class="btn-luxe btn-primary">Explore Menu</a>
+        <a href="#reserve" class="btn-luxe btn-secondary">Reserve Table</a>
+      </div>
+    </div>
+    
+    <div class="scroll-down">
+      <span>Scroll</span>
+      <a href="#about"><i class="fas fa-chevron-down"></i></a>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       ABOUT & STORY SECTION
+       ========================================== -->
+  <section class="about section-padding reveal" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-content">
+          <span class="section-subtitle">Since 1982</span>
+          <h2 class="section-title">The Culinary Soul of Italy</h2>
+          <p class="about-text">
+            At Bella Vista, we honor the multi-generational recipes that define Italian heritage. Our kitchen, led by Master Chef Giovanni Rossi, fuses sacred regional traditions with contemporary execution. 
+          </p>
+          <p class="about-text">
+            Every ingredient tells a story. From our hand-pressed olive oil sourced directly from a family grove in Lucca, to our hand-made daily egg pasta, and our rich San Marzano tomatoes ripened at the foot of Mount Vesuvius. We craft sensory memories, not just plates.
+          </p>
+          <div class="about-signature">
+            <span class="chef-sig">Giovanni Rossi</span>
+            <div>
+              <p class="chef-title">Executive Chef & Owner</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="about-images">
+          <div class="img-frame img-frame-main">
+            <img src="assets/hero_background.png" alt="Bella Vista Dining Atmosphere">
+          </div>
+          <div class="img-frame img-frame-sub">
+            <img src="assets/secondi_pasta.png" alt="Chef plating fresh Tagliatelle">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       MENU SECTION ("LA CARTA")
+       ========================================== -->
+  <section class="menu section-padding reveal" id="menu">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-subtitle">Discover Our Masterpieces</span>
+        <h2 class="section-title">La Carta del Giorno</h2>
+      </div>
+      
+      <!-- Interactive Filtering Tabs -->
+      <div class="menu-tabs">
+        <button class="menu-tab-btn active" data-category="all">Full Menu</button>
+        <button class="menu-tab-btn" data-category="antipasti">Antipasti</button>
+        <button class="menu-tab-btn" data-category="secondi">Secondi</button>
+        <button class="menu-tab-btn" data-category="dolci">Dolci & Caffè</button>
+      </div>
+      
+      <!-- Interactive Cards Grid -->
+      <div class="menu-grid" id="menuGrid">
+        <!-- Item 1: Antipasti -->
+        <div class="menu-card" data-item-id="antipasti-1" data-category="antipasti">
+          <div class="menu-card-img-wrapper">
+            <img class="menu-card-img" src="assets/antipasti_bruschetta.png" alt="Bruschetta al Pomodoro">
+            <div class="menu-card-overlay"></div>
+            <div class="menu-card-badges">
+              <span class="badge">Vegan</span>
+              <span class="badge">Chef's Pick</span>
+            </div>
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-header">
+              <h3 class="menu-card-title">Bruschetta al Pomodoro</h3>
+              <span class="menu-card-price">$14</span>
+            </div>
+            <p class="menu-card-desc">Grilled sourdough rubbed with garlic, heirloom cherry tomatoes, fresh Genovese basil, and 25-year aged Modena balsamic reduction.</p>
+            <div class="menu-card-ingredients">
+              <span class="ingredients-title">Key Ingredients</span>
+              <span class="ingredients-list">Heirloom tomatoes, Artisanal Sourdough, Fresh Basil, Modena Balsamic, Roasted Garlic</span>
+            </div>
+            <div class="menu-card-action" style="display: flex; align-items: center; justify-content: space-between; margin-top: 15px;">
+              <span class="btn-details" onclick="openDetails('antipasti-1')" style="font-size: 0.75rem;">Details <i class="fas fa-arrow-right"></i></span>
+              <button class="btn-luxe btn-primary add-to-cart-btn" onclick="addToCart('antipasti-1')" style="font-size: 0.7rem; padding: 6px 12px; letter-spacing: 1px;">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 2: Antipasti -->
+        <div class="menu-card" data-item-id="antipasti-2" data-category="antipasti">
+          <div class="menu-card-img-wrapper">
+            <img class="menu-card-img" src="assets/hero_background.png" alt="Carpaccio di Manzo" style="filter: brightness(0.9) contrast(1.1);">
+            <div class="menu-card-overlay"></div>
+            <div class="menu-card-badges">
+              <span class="badge">Gluten Free</span>
+            </div>
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-header">
+              <h3 class="menu-card-title">Carpaccio di Manzo</h3>
+              <span class="menu-card-price">$22</span>
+            </div>
+            <p class="menu-card-desc">Paper-thin prime Piedmontese beef tenderloin, wild baby arugula, wild salted capers, shaved Parmigiano-Reggiano, and lemon white truffle emulsion.</p>
+            <div class="menu-card-ingredients">
+              <span class="ingredients-title">Key Ingredients</span>
+              <span class="ingredients-list">Prime Beef Tenderloin, Wild Arugula, Capers, Parmigiano-Reggiano, White Truffle Oil</span>
+            </div>
+            <div class="menu-card-action" style="display: flex; align-items: center; justify-content: space-between; margin-top: 15px;">
+              <span class="btn-details" onclick="openDetails('antipasti-2')" style="font-size: 0.75rem;">Details <i class="fas fa-arrow-right"></i></span>
+              <button class="btn-luxe btn-primary add-to-cart-btn" onclick="addToCart('antipasti-2')" style="font-size: 0.7rem; padding: 6px 12px; letter-spacing: 1px;">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 3: Secondi -->
+        <div class="menu-card" data-item-id="secondi-1" data-category="secondi">
+          <div class="menu-card-img-wrapper">
+            <img class="menu-card-img" src="assets/secondi_pasta.png" alt="Tagliatelle al Tartufo">
+            <div class="menu-card-overlay"></div>
+            <div class="menu-card-badges">
+              <span class="badge">Vegetarian</span>
+              <span class="badge">Signature</span>
+            </div>
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-header">
+              <h3 class="menu-card-title">Tagliatelle al Tartufo</h3>
+              <span class="menu-card-price">$32</span>
+            </div>
+            <p class="menu-card-desc">House-crafted hand-rolled egg tagliatelle pasta swirled in an rich, velvety organic butter sauce infused with luxurious shaved black winter truffles.</p>
+            <div class="menu-card-ingredients">
+              <span class="ingredients-title">Key Ingredients</span>
+              <span class="ingredients-list">Fresh Egg Tagliatelle, Shaved Black Truffles, Parmigiano-Reggiano, Organic Butter, Microgreens</span>
+            </div>
+            <div class="menu-card-action" style="display: flex; align-items: center; justify-content: space-between; margin-top: 15px;">
+              <span class="btn-details" onclick="openDetails('secondi-1')" style="font-size: 0.75rem;">Details <i class="fas fa-arrow-right"></i></span>
+              <button class="btn-luxe btn-primary add-to-cart-btn" onclick="addToCart('secondi-1')" style="font-size: 0.7rem; padding: 6px 12px; letter-spacing: 1px;">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 4: Secondi -->
+        <div class="menu-card" data-item-id="secondi-2" data-category="secondi">
+          <div class="menu-card-img-wrapper">
+            <img class="menu-card-img" src="assets/hero_background.png" alt="Bistecca alla Fiorentina" style="filter: hue-rotate(15deg) saturate(1.2);">
+            <div class="menu-card-overlay"></div>
+            <div class="menu-card-badges">
+              <span class="badge">Prime cut</span>
+            </div>
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-header">
+              <h3 class="menu-card-title">Bistecca alla Fiorentina</h3>
+              <span class="menu-card-price">$56</span>
+            </div>
+            <p class="menu-card-desc">18oz prime dry-aged Chianina T-bone steak flame-grilled over local oak wood embers, seasoned with coarse sea salt, fresh rosemary oil.</p>
+            <div class="menu-card-ingredients">
+              <span class="ingredients-title">Key Ingredients</span>
+              <span class="ingredients-list">18oz T-Bone Steak, Oak Wood Smoke, Sea Salt, Fresh Rosemary Oil, Roasted Garlic bulbs</span>
+            </div>
+            <div class="menu-card-action" style="display: flex; align-items: center; justify-content: space-between; margin-top: 15px;">
+              <span class="btn-details" onclick="openDetails('secondi-2')" style="font-size: 0.75rem;">Details <i class="fas fa-arrow-right"></i></span>
+              <button class="btn-luxe btn-primary add-to-cart-btn" onclick="addToCart('secondi-2')" style="font-size: 0.7rem; padding: 6px 12px; letter-spacing: 1px;">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 5: Dolci -->
+        <div class="menu-card" data-item-id="dolci-1" data-category="dolci">
+          <div class="menu-card-img-wrapper">
+            <img class="menu-card-img" src="assets/dolci_tiramisu.png" alt="Tiramisù Moderno">
+            <div class="menu-card-overlay"></div>
+            <div class="menu-card-badges">
+              <span class="badge">Vegetarian</span>
+              <span class="badge">Classic</span>
+            </div>
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-header">
+              <h3 class="menu-card-title">Tiramisù Moderno</h3>
+              <span class="menu-card-price">$16</span>
+            </div>
+            <p class="menu-card-desc">Elegant modern deconstruction of Italian Tiramisù. Espresso-soaked ladyfingers, whipped organic mascarpone cheese, cocoa powder, chocolate curls.</p>
+            <div class="menu-card-ingredients">
+              <span class="ingredients-title">Key Ingredients</span>
+              <span class="ingredients-list">Organic Mascarpone, Single-Origin Espresso, Ladyfingers, Dark Chocolate, Dutch Cocoa Powder</span>
+            </div>
+            <div class="menu-card-action" style="display: flex; align-items: center; justify-content: space-between; margin-top: 15px;">
+              <span class="btn-details" onclick="openDetails('dolci-1')" style="font-size: 0.75rem;">Details <i class="fas fa-arrow-right"></i></span>
+              <button class="btn-luxe btn-primary add-to-cart-btn" onclick="addToCart('dolci-1')" style="font-size: 0.7rem; padding: 6px 12px; letter-spacing: 1px;">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 6: Dolci -->
+        <div class="menu-card" data-item-id="dolci-2" data-category="dolci">
+          <div class="menu-card-img-wrapper">
+            <img class="menu-card-img" src="assets/antipasti_bruschetta.png" alt="Panna Cotta al Lampone" style="filter: saturate(1.5) brightness(0.85);">
+            <div class="menu-card-overlay"></div>
+            <div class="menu-card-badges">
+              <span class="badge">Gluten Free</span>
+            </div>
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-header">
+              <h3 class="menu-card-title">Panna Cotta al Lampone</h3>
+              <span class="menu-card-price">$14</span>
+            </div>
+            <p class="menu-card-desc">Silky Madagascar vanilla bean panna cotta served with a tart wild raspberry coulis reduction, fresh mint, and edible 24k gold leaf foil.</p>
+            <div class="menu-card-ingredients">
+              <span class="ingredients-title">Key Ingredients</span>
+              <span class="ingredients-list">Madagascar Vanilla Beans, Fresh Cream, Wild Raspberries, Edible Gold Leaf, Fresh Mint</span>
+            </div>
+            <div class="menu-card-action" style="display: flex; align-items: center; justify-content: space-between; margin-top: 15px;">
+              <span class="btn-details" onclick="openDetails('dolci-2')" style="font-size: 0.75rem;">Details <i class="fas fa-arrow-right"></i></span>
+              <button class="btn-luxe btn-primary add-to-cart-btn" onclick="addToCart('dolci-2')" style="font-size: 0.7rem; padding: 6px 12px; letter-spacing: 1px;">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       WINE & DRINKS SECTION (ALCOHOL / CELLAR)
+       ========================================== -->
+  <section class="drinks section-padding reveal" id="cellar">
+    <div class="container">
+      <div class="drinks-grid">
+        <div class="drinks-info">
+          <span class="section-subtitle">L'Angolo dei Cocktails & Vini</span>
+          <h2 class="section-title">The Vintage Cellar</h2>
+          <p class="drinks-desc">
+            An Italian dining experience is never fully realized without the divine harmony of the vine. Our hand-selected cellar houses rare, historic labels and classic aperitivi designed to elevate every single notes of your gastronomic journey.
+          </p>
+          
+          <div class="cellar-list">
+            <!-- Wine item 1 -->
+            <div class="cellar-item">
+              <div class="cellar-meta">
+                <div class="cellar-name-row">
+                  <h3 class="cellar-name">Brunello di Montalcino DOCG</h3>
+                  <span class="cellar-badge">DOCG Red</span>
+                </div>
+                <span class="cellar-vintage">Tenuta Greppo | Vintage 2017</span>
+                <p class="cellar-notes">Full-bodied, intense ruby color. Bold aromas of dark cherry, leather, pipe tobacco, and structured, velvet tannins.</p>
+              </div>
+              <span class="cellar-price">$28</span>
+            </div>
+            
+            <!-- Wine item 2 -->
+            <div class="cellar-item">
+              <div class="cellar-meta">
+                <div class="cellar-name-row">
+                  <h3 class="cellar-name">Chianti Classico Gran Selezione</h3>
+                  <span class="cellar-badge">DOCG Red</span>
+                </div>
+                <span class="cellar-vintage">Castello di Ama | Vintage 2018</span>
+                <p class="cellar-notes">Balanced and complex. Elegant layers of ripe plum, earthy forest floor, crushed dry rose petals, with a minerals-rich finish.</p>
+              </div>
+              <span class="cellar-price">$22</span>
+            </div>
+
+            <!-- Wine item 3 -->
+            <div class="cellar-item">
+              <div class="cellar-meta">
+                <div class="cellar-name-row">
+                  <h3 class="cellar-name">Classico Negroni</h3>
+                  <span class="cellar-badge">Craft Cocktail</span>
+                </div>
+                <span class="cellar-vintage">House Special Aperitivo</span>
+                <p class="cellar-notes">Tanqueray No. TEN Gin, Campari Bitter, Cocchi Storico Vermouth di Torino, stirred over custom clear ice, singed orange peel.</p>
+              </div>
+              <span class="cellar-price">$18</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Large visual cocktail callout -->
+        <div class="drinks-showcase">
+          <div class="showcase-content">
+            <span class="showcase-tag">Featured Drink</span>
+            <h3 class="showcase-title">Il Negroni Perfetto</h3>
+            <p class="showcase-desc">Crafted using dry London gin, authentic red Campari bitter, and sweet Italian vermouth. It is stirred precisely 30 times and served with block craft crystal ice.</p>
+            <span class="showcase-action">Curated by head mixologist Enzo Rossi <i class="fas fa-glass-martini-alt" style="margin-left:8px;"></i></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       RESERVATION & CONTACT SECTION
+       ========================================== -->
+  <section class="reservation section-padding reveal" id="reserve">
+    <div class="container">
+      <div class="reservation-grid">
+        <div class="reservation-info">
+          <span class="section-subtitle">Experience Bella Vista</span>
+          <h2 class="section-title">Table Reservation</h2>
+          <p class="reservation-desc">
+            We highly recommend reserving your table in advance, particularly for weekend dining and sunset terrace seatings. For larger gatherings of eight or more, please contact our events concierges directly.
+          </p>
+          
+          <div class="booking-contacts">
+            <div class="contact-item-box">
+              <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+              <div class="contact-details">
+                <h4>Address Location</h4>
+                <p>124 Via di Roma, Florence, Italy</p>
+              </div>
+            </div>
+            
+            <div class="contact-item-box">
+              <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+              <div class="contact-details">
+                <h4>Phone Bookings</h4>
+                <p>+39 055 123 4567</p>
+              </div>
+            </div>
+            
+            <div class="contact-item-box">
+              <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+              <div class="contact-details">
+                <h4>Corporate & Events</h4>
+                <p>concierge@bellavista-ristorante.it</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Booking form card -->
+        <div class="reservation-card" id="bookingCard">
+          <form class="booking-form" id="bookingForm" onsubmit="handleBooking(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="bookingName">Full Name</label>
+                <input type="text" id="bookingName" class="form-control" placeholder="Your Name" required>
+              </div>
+              <div class="form-group">
+                <label for="bookingEmail">Email Address</label>
+                <input type="email" id="bookingEmail" class="form-control" placeholder="Your Email" required>
+              </div>
+            </div>
+            
+            <div class="form-row">
+              <div class="form-group">
+                <label for="bookingPhone">Phone Number</label>
+                <input type="tel" id="bookingPhone" class="form-control" placeholder="+39 333 123 456" required>
+              </div>
+              <div class="form-group form-group-select">
+                <label for="bookingGuests">Party Size</label>
+                <select id="bookingGuests" class="form-control" required>
+                  <option value="" disabled selected>Select Guests</option>
+                  <option value="1">1 Guest</option>
+                  <option value="2">2 Guests</option>
+                  <option value="3">3 Guests</option>
+                  <option value="4">4 Guests</option>
+                  <option value="5">5 Guests</option>
+                  <option value="6">6 Guests</option>
+                  <option value="7">7 Guests</option>
+                  <option value="8+">8+ Guests</option>
+                </select>
+              </div>
+            </div>
+            
+            <div class="form-row">
+              <div class="form-group">
+                <label for="bookingDate">Date Selection</label>
+                <input type="date" id="bookingDate" class="form-control" required>
+              </div>
+              <div class="form-group form-group-select">
+                <label for="bookingTime">Dining Time</label>
+                <select id="bookingTime" class="form-control" required>
+                  <option value="" disabled selected>Select Time</option>
+                  <option value="17:00">5:00 PM</option>
+                  <option value="18:00">6:00 PM</option>
+                  <option value="19:00">7:00 PM</option>
+                  <option value="20:00">8:00 PM</option>
+                  <option value="21:00">9:00 PM</option>
+                  <option value="22:00">10:00 PM</option>
+                </select>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="bookingMessage">Special Requests (Allergies, Seating Preference)</label>
+              <textarea id="bookingMessage" class="form-control" rows="3" placeholder="Let us know if you are celebrating a special occasion..."></textarea>
+            </div>
+            
+            <button type="submit" class="btn-luxe btn-primary booking-submit-btn">Complete Reservation</button>
+          </form>
+          
+          <!-- Hidden Success Frame -->
+          <div class="booking-success-overlay" id="bookingSuccess">
+            <div class="success-icon">
+              <i class="fas fa-check"></i>
+            </div>
+            <h3 class="success-title font-serif">Table Reserved!</h3>
+            <p class="success-desc">Benvenuto! A confirmation email and booking details have been dispatched to your address.</p>
+            <button onclick="resetBooking()" class="btn-luxe btn-primary">Book Another Table</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       FOOTER SECTION
+       ========================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo">
+            <span class="logo-main">Bella Vista</span>
+            <span class="logo-sub">Ristorante Italiano</span>
+          </a>
+          <p>
+            An intimate culinary retreat dedicated to serving outstanding regional Italian food with uncompromising hospitality since 1982.
+          </p>
+          <div class="footer-socials">
+            <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-link" aria-label="Tripadvisor"><i class="fab fa-tripadvisor"></i></a>
+            <a href="#" class="social-link" aria-label="Yelp"><i class="fab fa-yelp"></i></a>
+          </div>
+        </div>
+        
+        <div class="footer-col">
+          <h3>Opening Hours</h3>
+          <ul>
+            <li><i class="far fa-clock"></i> <strong>Mon - Thu:</strong> 5:00 PM - 11:00 PM</li>
+            <li><i class="far fa-clock"></i> <strong>Fri - Sat:</strong> 4:30 PM - 12:00 AM</li>
+            <li><i class="far fa-clock"></i> <strong>Sunday:</strong> 12:00 PM - 10:00 PM</li>
+            <li><i class="fas fa-glass-cheers"></i> <strong>Aperitivo Hour:</strong> 5:00 PM - 6:30 PM (Daily)</li>
+          </ul>
+        </div>
+        
+        <div class="footer-col">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><i class="fas fa-angle-right"></i> <a href="#home">Home</a></li>
+            <li><i class="fas fa-angle-right"></i> <a href="#about">Our Story</a></li>
+            <li><i class="fas fa-angle-right"></i> <a href="#menu">La Carta (Menu)</a></li>
+            <li><i class="fas fa-angle-right"></i> <a href="#cellar">Wine & Drinks</a></li>
+            <li><i class="fas fa-angle-right"></i> <a href="#reserve">Reservations</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2026 Bella Vista Ristorante. All rights reserved. Crafted with authentic passion.</p>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       INGREDIENT & NUTRITION DETAIL MODAL
+       ========================================== -->
+  <div class="modal-overlay" id="detailsModal">
+    <div class="modal-card">
+      <button class="modal-close-btn" onclick="closeDetails()" aria-label="Close details dialog">&times;</button>
+      
+      <div class="modal-image-wrapper">
+        <img class="modal-image" id="modalImg" src="" alt="Food Detail">
+      </div>
+      
+      <div class="modal-body">
+        <div class="modal-header-row">
+          <h3 class="modal-title font-serif" id="modalTitle">Dish Name</h3>
+          <span class="modal-price" id="modalPrice">$00</span>
+        </div>
+        <p class="modal-desc" id="modalDesc">Detailed description of the gourmet recipe preparation.</p>
+        
+        <!-- Nutritional Box Grid -->
+        <div class="modal-nutrition">
+          <div class="nutri-box">
+            <span class="nutri-val" id="nutriCalories">0</span>
+            <span class="nutri-label">Calories</span>
+          </div>
+          <div class="nutri-box">
+            <span class="nutri-val" id="nutriCarbs">0g</span>
+            <span class="nutri-label">Carbs</span>
+          </div>
+          <div class="nutri-box">
+            <span class="nutri-val" id="nutriProteins">0g</span>
+            <span class="nutri-label">Protein</span>
+          </div>
+          <div class="nutri-box">
+            <span class="nutri-val" id="nutriFats">0g</span>
+            <span class="nutri-label">Fat</span>
+          </div>
+        </div>
+        
+        <div class="modal-ingredients-full">
+          <h4>Ingredients Deep-dive</h4>
+          <p id="modalIngredientsList">List of organic, fresh elements.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       CART SLIDING DRAWER SYSTEM
+       ========================================== -->
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer-overlay" id="cartDrawerOverlay"></div>
+    <div class="cart-drawer-content">
+      <div class="cart-drawer-header">
+        <h3 class="font-serif">Il Tuo Carrello <span class="gold-text">Cart</span></h3>
+        <button class="cart-drawer-close" id="cartDrawerClose" aria-label="Close cart drawer"><i class="fas fa-times"></i></button>
+      </div>
+      
+      <div class="cart-drawer-body">
+        <!-- Empty Cart Display -->
+        <div class="cart-empty-state" id="cartEmptyState">
+          <i class="fas fa-shopping-basket"></i>
+          <p class="font-serif">Your dining basket is currently empty.</p>
+          <a href="#menu" class="btn-luxe btn-primary" id="exploreMenuCartBtn" style="margin-top: 15px; font-size: 0.75rem; padding: 10px 20px;">Explore La Carta</a>
+        </div>
+        
+        <!-- Cart Items List Container -->
+        <div class="cart-items-list" id="cartItemsList" style="display: none;"></div>
+      </div>
+      
+      <!-- Cart Calculations Footer -->
+      <div class="cart-drawer-footer" id="cartDrawerFooter" style="display: none;">
+        <!-- Coupon promo code inputs -->
+        <div class="cart-coupon-wrap">
+          <input type="text" id="couponInput" placeholder="Promo Code (e.g. BELLA20)" class="cart-coupon-input">
+          <button class="cart-coupon-btn" id="couponApplyBtn">Apply</button>
+        </div>
+        <div class="cart-coupon-feedback" id="couponFeedback"></div>
+        
+        <div class="cart-summary-row">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">$0.00</span>
+        </div>
+        <div class="cart-summary-row" id="discountRow" style="display: none; color: #2ecc71;">
+          <span>Discount (20% OFF)</span>
+          <span id="cartDiscount">-$0.00</span>
+        </div>
+        <div class="cart-summary-row cart-total-row">
+          <span>Total Price</span>
+          <span id="cartTotal" class="gold-text">$0.00</span>
+        </div>
+        
+        <button class="btn-luxe btn-primary cart-checkout-btn" id="cartCheckoutBtn">
+          Proceed to Checkout
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       CHECKOUT FULLSCREEN OVERLAY
+       ========================================== -->
+  <div class="checkout-overlay" id="checkoutOverlay">
+    <div class="checkout-card" id="checkoutCard">
+      <button class="checkout-close" id="checkoutCloseBtn" aria-label="Close checkout"><i class="fas fa-times"></i></button>
+      
+      <div class="checkout-header">
+        <h2 class="font-serif">Cassa <span class="gold-text">Checkout</span></h2>
+        <p class="font-serif">Secure Italian Fine-Dining Order Submission</p>
+      </div>
+      
+      <div class="checkout-body">
+        <form id="checkoutForm" onsubmit="handleCheckout(event)">
+          <div class="checkout-grid">
+            
+            <!-- Shipping Form -->
+            <div class="checkout-section">
+              <h4 class="checkout-subtitle font-serif">1. Delivery Destination</h4>
+              
+              <div class="form-group-custom">
+                <label class="auth-label">Full Name</label>
+                <input type="text" id="checkoutName" class="auth-input" placeholder="e.g. Giovanni Bianchi" required>
+              </div>
+              
+              <div class="auth-form-row">
+                <div class="form-group-custom" style="text-align: left;">
+                  <label class="auth-label">Email Address</label>
+                  <input type="email" id="checkoutEmail" class="auth-input" placeholder="e.g. giovanni@example.com" required>
+                </div>
+                <div class="form-group-custom" style="text-align: left;">
+                  <label class="auth-label">Phone Number</label>
+                  <input type="tel" id="checkoutPhone" class="auth-input" placeholder="e.g. +39 333 444 5555" required>
+                </div>
+              </div>
+              
+              <div class="form-group-custom" style="margin-top: 15px;">
+                <label class="auth-label">Delivery Address</label>
+                <textarea id="checkoutAddress" class="auth-input" rows="3" placeholder="e.g. Via della Scala 15, Firenze, FI" required style="resize: none; font-family: inherit;"></textarea>
+              </div>
+            </div>
+            
+            <!-- Payment Form -->
+            <div class="checkout-section">
+              <h4 class="checkout-subtitle font-serif">2. Premium Settlement</h4>
+              
+              <div class="payment-methods">
+                <label class="payment-method-card active" id="payCardLabel">
+                  <input type="radio" name="paymentMethod" value="Credit Card" checked id="payCardRadio">
+                  <i class="far fa-credit-card"></i>
+                  <span>Credit Card</span>
+                </label>
+                <label class="payment-method-card" id="payCashLabel">
+                  <input type="radio" name="paymentMethod" value="Cash on Delivery" id="payCashRadio">
+                  <i class="fas fa-truck"></i>
+                  <span>Cash on Delivery</span>
+                </label>
+              </div>
+              
+              <div id="cardDetailsBlock">
+                <div class="form-group-custom" style="margin-top: 15px;">
+                  <label class="auth-label">Card Number</label>
+                  <input type="text" id="cardNumber" class="auth-input" placeholder="1234 5678 9101 1121" minlength="16" maxlength="19" required>
+                </div>
+                
+                <div class="auth-form-row" style="margin-top: 15px;">
+                  <div class="form-group-custom" style="text-align: left;">
+                    <label class="auth-label">Expiry Date</label>
+                    <input type="text" id="cardExpiry" class="auth-input" placeholder="MM/YY" maxlength="5" required>
+                  </div>
+                  <div class="form-group-custom" style="text-align: left;">
+                    <label class="auth-label">CVV</label>
+                    <input type="password" id="cardCVV" class="auth-input" placeholder="•••" maxlength="3" required>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="checkout-summary-box">
+                <div class="summary-line font-serif">
+                  <span>Order Total:</span>
+                  <span id="checkoutSummaryTotal" class="gold-text">$0.00</span>
+                </div>
+              </div>
+              
+              <button type="submit" class="btn-luxe btn-primary checkout-submit-btn" id="checkoutSubmitBtn">
+                Complete Payment & Order
+              </button>
+            </div>
+            
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Javascript -->
+  <script src="app.js"></script>
+</body>
+</html>

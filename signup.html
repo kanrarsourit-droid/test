@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bella Vista - Crea un Account (Create your customer account).">
+  <title>Bella Vista | Crea un Account</title>
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Link parent stylesheet for core variables & styling -->
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ==========================================
+       SIGNUP PAGE SPECIFIC LUXURY STYLE
+       ========================================== */
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #050507 0%, #0c0c10 100%);
+      padding: 20px;
+      position: relative;
+      overflow-x: hidden;
+    }
+    
+    /* Background decorative subtle lights */
+    body::before {
+      content: '';
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.03) 0%, transparent 70%);
+      top: -200px;
+      right: -100px;
+      z-index: 0;
+    }
+    
+    body::after {
+      content: '';
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.02) 0%, transparent 70%);
+      bottom: -300px;
+      left: -200px;
+      z-index: 0;
+    }
+
+    .auth-container {
+      width: 100%;
+      max-width: 520px;
+      position: relative;
+      z-index: 10;
+      margin: 30px 0;
+    }
+    
+    .auth-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(212, 175, 55, 0.15);
+      border-radius: var(--radius-md);
+      padding: 40px;
+      box-shadow: var(--shadow-luxe);
+      text-align: center;
+      backdrop-filter: blur(15px);
+      transition: var(--transition-smooth);
+    }
+    
+    .auth-card:hover {
+      border-color: rgba(212, 175, 55, 0.35);
+      box-shadow: 0 25px 50px rgba(212, 175, 55, 0.05);
+    }
+    
+    .auth-logo {
+      margin-bottom: 25px;
+    }
+    
+    .auth-logo-main {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      letter-spacing: 2px;
+      color: var(--text-white);
+      display: block;
+      margin-bottom: 5px;
+    }
+    
+    .auth-logo-sub {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--gold-primary);
+      display: block;
+    }
+    
+    .auth-subtitle {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 30px;
+    }
+    
+    .auth-form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    
+    .auth-form-group {
+      position: relative;
+      margin-bottom: 20px;
+      text-align: left;
+    }
+    
+    .auth-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gold-primary);
+      display: block;
+      margin-bottom: 6px;
+    }
+    
+    .auth-input-wrapper {
+      position: relative;
+    }
+    
+    .auth-input {
+      width: 100%;
+      background: rgba(8, 8, 10, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      color: var(--text-white);
+      font-size: 0.85rem;
+      transition: var(--transition-fast);
+    }
+    
+    .auth-input:focus {
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.15);
+      background: rgba(8, 8, 10, 0.95);
+    }
+    
+    .auth-input.with-eye {
+      padding-right: 45px;
+    }
+    
+    .auth-eye-btn {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.9rem;
+      padding: 5px;
+      transition: var(--transition-fast);
+    }
+    
+    .auth-eye-btn:hover {
+      color: var(--gold-primary);
+    }
+    
+    .auth-submit-btn {
+      width: 100%;
+      background: var(--gold-primary);
+      border: 1px solid var(--gold-primary);
+      color: #08080a;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      margin-top: 15px;
+      margin-bottom: 20px;
+    }
+    
+    .auth-submit-btn:hover {
+      background: transparent;
+      color: var(--gold-primary);
+      box-shadow: 0 5px 20px rgba(212, 175, 55, 0.2);
+    }
+    
+    .auth-footer-link {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    
+    .auth-footer-link a {
+      color: var(--gold-primary);
+      font-weight: 600;
+      transition: var(--transition-fast);
+    }
+    
+    .auth-footer-link a:hover {
+      text-decoration: underline;
+      color: var(--gold-light);
+    }
+    
+    /* Error display box */
+    .auth-error-box {
+      background: rgba(224, 79, 79, 0.15);
+      border: 1px solid #e04f4f;
+      border-radius: var(--radius-sm);
+      padding: 12px 15px;
+      color: #e56b6b;
+      font-size: 0.8rem;
+      margin-bottom: 20px;
+      text-align: left;
+      display: none;
+      align-items: center;
+      gap: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .auth-form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="auth-container">
+    <div class="auth-card" id="authCard">
+      
+      <!-- Premium logo branding header -->
+      <div class="auth-logo">
+        <a href="/" style="text-decoration: none;">
+          <span class="auth-logo-main">Bella Vista</span>
+          <span class="auth-logo-sub">Ristorante Italiano</span>
+        </a>
+      </div>
+      
+      <p class="auth-subtitle font-serif">Crea un Account — Register Customer Account</p>
+      
+      <!-- Error Message Banner -->
+      <div class="auth-error-box" id="errorBox">
+        <i class="fas fa-exclamation-circle"></i>
+        <span id="errorMessage">Please correct signup values.</span>
+      </div>
+      
+      <!-- Signup Form Inputs -->
+      <form id="signupForm" onsubmit="handleSignup(event)">
+        
+        <div class="auth-form-group">
+          <label class="auth-label" for="signupName">Full Name</label>
+          <input type="text" id="signupName" class="auth-input" placeholder="e.g. Marco Lorenzo" required>
+        </div>
+
+        <div class="auth-form-row">
+          <div class="auth-form-group">
+            <label class="auth-label" for="signupEmail">Email Address</label>
+            <input type="email" id="signupEmail" class="auth-input" placeholder="e.g. marco@example.com" required>
+          </div>
+          
+          <div class="auth-form-group">
+            <label class="auth-label" for="signupPhone">Phone Number</label>
+            <input type="tel" id="signupPhone" class="auth-input" placeholder="e.g. +39 345 889 1234" required>
+          </div>
+        </div>
+        
+        <div class="auth-form-row">
+          <div class="auth-form-group">
+            <label class="auth-label" for="signupPassword">Password</label>
+            <div class="auth-input-wrapper">
+              <input type="password" id="signupPassword" class="auth-input with-eye" placeholder="Min 6 chars" required minlength="6">
+              <button type="button" class="auth-eye-btn" onclick="togglePasswordVisibility('signupPassword', this)">
+                <i class="far fa-eye"></i>
+              </button>
+            </div>
+          </div>
+          
+          <div class="auth-form-group">
+            <label class="auth-label" for="signupConfirmPassword">Confirm Password</label>
+            <div class="auth-input-wrapper">
+              <input type="password" id="signupConfirmPassword" class="auth-input with-eye" placeholder="Re-enter" required>
+              <button type="button" class="auth-eye-btn" onclick="togglePasswordVisibility('signupConfirmPassword', this)">
+                <i class="far fa-eye"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <button type="submit" class="auth-submit-btn" id="submitBtn">
+          Registrati (Register)
+        </button>
+        
+      </form>
+      
+      <p class="auth-footer-link">
+        Already have an account? <a href="login.html">Sign In Here</a>
+      </p>
+      
+    </div>
+  </div>
+
+  <script>
+    // Toggle show/hide password visibility
+    function togglePasswordVisibility(fieldId, button) {
+      const field = document.getElementById(fieldId);
+      const icon = button.querySelector('i');
+      if (field.type === 'password') {
+        field.type = 'text';
+        icon.classList.remove('fa-eye');
+        icon.classList.add('fa-eye-slash');
+      } else {
+        field.type = 'password';
+        icon.classList.remove('fa-eye-slash');
+        icon.classList.add('fa-eye');
+      }
+    }
+
+    // Submit handler driving POST API registration requests
+    function handleSignup(event) {
+      event.preventDefault();
+      
+      const name = document.getElementById('signupName').value.trim();
+      const email = document.getElementById('signupEmail').value.trim();
+      const phone = document.getElementById('signupPhone').value.trim();
+      const password = document.getElementById('signupPassword').value;
+      const confirm_password = document.getElementById('signupConfirmPassword').value;
+      
+      const errorBox = document.getElementById('errorBox');
+      const errorMessage = document.getElementById('errorMessage');
+      const authCard = document.getElementById('authCard');
+      const submitBtn = document.getElementById('submitBtn');
+      
+      errorBox.style.display = 'none';
+      
+      // Match password verification
+      if (password !== confirm_password) {
+        errorMessage.textContent = 'Passwords do not match.';
+        errorBox.style.display = 'flex';
+        authCard.style.animation = 'none';
+        setTimeout(() => {
+          authCard.style.animation = 'shake 0.4s ease';
+        }, 10);
+        return;
+      }
+      
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating Account...';
+      
+      fetch('/api/auth/signup', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ name, email, phone, password, confirm_password })
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.success) {
+          // Success redirection back to home page
+          window.location.href = '/';
+        } else {
+          // Display registration error banner and shake card
+          errorMessage.textContent = data.error || 'Registration failed.';
+          errorBox.style.display = 'flex';
+          
+          authCard.style.animation = 'none';
+          setTimeout(() => {
+            authCard.style.animation = 'shake 0.4s ease';
+          }, 10);
+          
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Registrati (Register)';
+        }
+      })
+      .catch(error => {
+        console.error('Error during signup:', error);
+        errorMessage.textContent = 'Failed to connect to authentication server.';
+        errorBox.style.display = 'flex';
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Registrati (Register)';
+      });
+    }
+
+    // CSS Dynamic Injection for Shake
+    const styleSheet = document.createElement('style');
+    styleSheet.textContent = `
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    `;
+    document.head.appendChild(styleSheet);
+  </script>
+</body>
+</html>

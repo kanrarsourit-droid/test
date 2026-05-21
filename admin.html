@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bella Vista - Private Reservation & Order Management Console.">
+  <title>Bella Vista | Ristorante Admin Console</title>
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Link same stylesheet for design tokens & navbar, and add admin visual styles -->
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ==========================================
+       ADMIN SPECIFIC LUXURY STYLING
+       ========================================== */
+    body {
+      padding-top: var(--navbar-height);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .admin-main {
+      flex-grow: 1;
+      padding: 50px 0;
+    }
+    
+    /* Stats grid */
+    .admin-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin-bottom: 50px;
+    }
+    
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(212, 175, 55, 0.15);
+      border-radius: var(--radius-md);
+      padding: 30px;
+      box-shadow: var(--shadow-luxe);
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition-smooth);
+    }
+    
+    .stat-card:hover {
+      border-color: var(--gold-primary);
+      transform: translateY(-4px);
+      box-shadow: 0 15px 30px rgba(212, 175, 55, 0.05);
+    }
+    
+    .stat-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--gold-translucent);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-primary);
+      font-size: 1.5rem;
+    }
+    
+    .stat-details h4 {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    
+    .stat-val {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--text-white);
+      line-height: 1;
+    }
+    
+    /* Toolbar for Filtering */
+    .admin-toolbar {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.03);
+      border-radius: var(--radius-md);
+      padding: 25px 30px;
+      margin-bottom: 40px;
+      box-shadow: var(--shadow-luxe);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    
+    .toolbar-title {
+      font-size: 1.5rem;
+      letter-spacing: 0.5px;
+    }
+    
+    .toolbar-filters {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+    
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .filter-group label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gold-primary);
+    }
+    
+    .filter-input {
+      background: rgba(8, 8, 10, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-sm);
+      padding: 10px 15px;
+      color: var(--text-white);
+      font-size: 0.85rem;
+      transition: var(--transition-fast);
+      min-width: 180px;
+    }
+    
+    .filter-input:focus {
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.1);
+    }
+    
+    /* Tables Styling */
+    .table-container {
+      background: var(--bg-card);
+      border: 1px solid rgba(212, 175, 55, 0.1);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-luxe);
+    }
+    
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    
+    .admin-table th {
+      background: rgba(8, 8, 10, 0.8);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+      color: var(--gold-primary);
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 1.5px;
+      padding: 18px 24px;
+      font-weight: 600;
+    }
+    
+    .admin-table td {
+      padding: 18px 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+      font-size: 0.9rem;
+      color: var(--text-cream);
+      transition: var(--transition-fast);
+    }
+    
+    .admin-table tr {
+      transition: var(--transition-fast);
+    }
+    
+    .admin-table tr:hover td {
+      background: rgba(212, 175, 55, 0.02);
+      color: var(--text-white);
+    }
+    
+    .td-name {
+      font-weight: 600;
+      color: var(--text-white);
+    }
+    
+    .td-party {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+    
+    .td-date, .td-time {
+      font-size: 0.85rem;
+    }
+    
+    .td-message {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-style: italic;
+      max-width: 200px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    
+    .btn-cancel {
+      padding: 8px 16px;
+      font-size: 0.7rem;
+      letter-spacing: 1px;
+      background: transparent;
+      border: 1px solid #e04f4f;
+      color: #e04f4f;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: var(--transition-fast);
+    }
+    
+    .btn-cancel:hover {
+      background: #e04f4f;
+      color: var(--text-white);
+      box-shadow: 0 4px 15px rgba(224, 79, 79, 0.2);
+    }
+    
+    /* Order specific styling badges */
+    .status-badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .status-pending {
+      background: rgba(243, 156, 18, 0.15);
+      color: #f39c12;
+      border: 1px solid #f39c12;
+    }
+    
+    .status-preparing {
+      background: rgba(52, 152, 219, 0.15);
+      color: #3498db;
+      border: 1px solid #3498db;
+    }
+    
+    .status-delivered {
+      background: rgba(46, 204, 113, 0.15);
+      color: #2ecc71;
+      border: 1px solid #2ecc71;
+    }
+    
+    .status-cancelled {
+      background: rgba(231, 76, 60, 0.15);
+      color: #e74c3c;
+      border: 1px solid #e74c3c;
+    }
+    
+    .status-select {
+      background: rgba(8, 8, 10, 0.85);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      color: var(--text-white);
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      cursor: pointer;
+      outline: none;
+      transition: var(--transition-fast);
+    }
+    
+    .status-select:focus {
+      border-color: var(--gold-primary);
+    }
+    
+    /* Empty State */
+    .empty-state {
+      padding: 80px 40px;
+      text-align: center;
+      display: none;
+    }
+    
+    .empty-state i {
+      font-size: 3rem;
+      color: var(--gold-translucent);
+      margin-bottom: 20px;
+    }
+    
+    .empty-state h3 {
+      font-size: 1.6rem;
+      margin-bottom: 10px;
+    }
+    
+    .empty-state p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    
+    /* Animation helper for deleted row */
+    .row-fade-out {
+      opacity: 0;
+      transform: scale(0.95);
+      transition: var(--transition-smooth);
+    }
+    
+    /* Responsive breakpoints */
+    @media (max-width: 1024px) {
+      .admin-stats-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .admin-toolbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      
+      .toolbar-filters {
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      
+      .filter-group {
+        width: 100%;
+        justify-content: space-between;
+      }
+      
+      .filter-input {
+        width: 60%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================================
+       HEADER & NAVIGATION (matching theme)
+       ========================================== -->
+  <header class="header scrolled" id="header">
+    <div class="container">
+      <a href="/" class="logo">
+        <span class="logo-main">Bella Vista</span>
+        <span class="logo-sub">Admin Console</span>
+      </a>
+      
+      <nav class="nav-menu" id="navMenu">
+        <a href="/" class="nav-link"><i class="fas fa-arrow-left" style="margin-right:8px;"></i> Return to Website</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       MAIN CONTENT CONTAINER
+       ========================================== -->
+  <main class="admin-main">
+    <div class="container">
+      
+      <!-- Interactive Admin Tab Panel Navigation -->
+      <div class="menu-tabs" style="margin-bottom: 45px; justify-content: center; border-bottom: 1px solid rgba(212, 175, 55, 0.15); padding-bottom: 15px;">
+        <button class="menu-tab-btn active" id="tabReservationsBtn" onclick="switchAdminTab('reservations')">Table Reservations</button>
+        <button class="menu-tab-btn" id="tabOrdersBtn" onclick="switchAdminTab('orders')">Gourmet Food Orders</button>
+      </div>
+      
+      <!-- ==========================================
+           SECTION A: RESERVATIONS MANAGER
+           ========================================== -->
+      <div id="reservationsSection">
+        <!-- Administrative statistics cards -->
+        <div class="admin-stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
+            <div class="stat-details">
+              <h4>Total Bookings</h4>
+              <div class="stat-val" id="statTotal">0</div>
+            </div>
+          </div>
+          
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-users"></i></div>
+            <div class="stat-details">
+              <h4>Total Guests Covered</h4>
+              <div class="stat-val" id="statGuests">0</div>
+            </div>
+          </div>
+          
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-clock"></i></div>
+            <div class="stat-details">
+              <h4>Upcoming Today</h4>
+              <div class="stat-val" id="statToday">0</div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Management toolbar filter tools -->
+        <div class="admin-toolbar">
+          <h2 class="toolbar-title font-serif">Reserved Tables</h2>
+          
+          <div class="toolbar-filters">
+            <div class="filter-group">
+              <label for="searchName">Search Guest</label>
+              <input type="text" id="searchName" class="filter-input" placeholder="Type name...">
+            </div>
+            
+            <div class="filter-group">
+              <label for="filterDate">Filter Date</label>
+              <input type="date" id="filterDate" class="filter-input">
+            </div>
+          </div>
+        </div>
+        
+        <!-- Reservations Table List -->
+        <div class="table-container">
+          <table class="admin-table" id="bookingsTable">
+            <thead>
+              <tr>
+                <th>Guest Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Party Size</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Special Requests</th>
+                <th style="text-align: right;">Action</th>
+              </tr>
+            </thead>
+            <tbody id="bookingsTableBody">
+              <!-- Rendered dynamically by JavaScript -->
+            </tbody>
+          </table>
+          
+          <!-- Empty list overlay state -->
+          <div class="empty-state" id="emptyState">
+            <i class="fas fa-receipt"></i>
+            <h3 class="font-serif">No Reservations Found</h3>
+            <p>No customer tables have been secured or match the filter parameters.</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- ==========================================
+           SECTION B: ORDERS MANAGER
+           ========================================== -->
+      <div id="ordersSection" style="display: none;">
+        <!-- Dynamic food ordering statistics cards -->
+        <div class="admin-stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-shopping-basket"></i></div>
+            <div class="stat-details">
+              <h4>Total Orders</h4>
+              <div class="stat-val" id="statOrdersTotal">0</div>
+            </div>
+          </div>
+          
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-coins"></i></div>
+            <div class="stat-details">
+              <h4>Gross Revenue</h4>
+              <div class="stat-val" id="statRevenue">$0.00</div>
+            </div>
+          </div>
+          
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-truck-loading"></i></div>
+            <div class="stat-details">
+              <h4>Pending Shipments</h4>
+              <div class="stat-val" id="statPendingOrders">0</div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Orders toolbar filtration tools -->
+        <div class="admin-toolbar">
+          <h2 class="toolbar-title font-serif">Customer Food Orders</h2>
+          
+          <div class="toolbar-filters">
+            <div class="filter-group">
+              <label for="searchOrderCustomer">Search Customer</label>
+              <input type="text" id="searchOrderCustomer" class="filter-input" placeholder="Type customer name...">
+            </div>
+            
+            <div class="filter-group">
+              <label for="filterOrderStatus">Order Status</label>
+              <select id="filterOrderStatus" class="filter-input" style="appearance: none; padding-right: 25px;">
+                <option value="all">All Statuses</option>
+                <option value="Pending">Pending</option>
+                <option value="Preparing">Preparing</option>
+                <option value="Delivered">Delivered</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Customer Orders Table List -->
+        <div class="table-container">
+          <table class="admin-table" id="ordersTable" style="display: none;">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Destination Address</th>
+                <th>Phone</th>
+                <th>Items Ordered</th>
+                <th>Total Paid</th>
+                <th>Method</th>
+                <th>Status</th>
+                <th style="text-align: right;">Update Status</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTableBody">
+              <!-- Rendered dynamically by JavaScript -->
+            </tbody>
+          </table>
+          
+          <!-- Empty list orders state -->
+          <div class="empty-state" id="ordersEmptyState">
+            <i class="fas fa-utensils"></i>
+            <h3 class="font-serif">No Food Orders Found</h3>
+            <p>No customer checkout orders match the current status or search filter parameters.</p>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </main>
+
+  <!-- ==========================================
+       FOOTER (matching theme)
+       ========================================== -->
+  <footer class="footer" style="padding: 40px 0 20px 0; margin-top: auto;">
+    <div class="container text-center" style="font-size: 0.8rem; color: var(--text-muted);">
+      <p>&copy; 2026 Bella Vista Ristorante | Secure Administrative Portal. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Admin logic script -->
+  <script src="admin.js"></script>
+</body>
+</html>
