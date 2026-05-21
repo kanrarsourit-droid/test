@@ -5,8 +5,8 @@ from datetime import datetime
 from flask import Flask, request, jsonify, send_from_directory, session
 from werkzeug.security import generate_password_hash, check_password_hash
 
-# Configure Flask app to serve the current directory as static files
-app = Flask(__name__, static_folder='.', static_url_path='')
+# Configure Flask app to serve the frontend directory as static files
+app = Flask(__name__, static_folder='../frontend', static_url_path='')
 
 # Secure key for signing browser session cookies
 app.secret_key = 'bellavista_super_secret_luxe_key_2026'
@@ -25,6 +25,7 @@ def init_db():
     cursor.execute('''
         CREATE TABLE IF NOT EXISTS reservations (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id INTEGER,
             name TEXT NOT NULL,
             email TEXT NOT NULL,
             phone TEXT NOT NULL,
@@ -32,9 +33,17 @@ def init_db():
             date TEXT NOT NULL,
             time TEXT NOT NULL,
             message TEXT,
-            created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+            created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY(user_id) REFERENCES users(id)
         )
     ''')
+    
+    # Backward compatibility: alter existing tables if they lack the user_id column
+    try:
+        cursor.execute('ALTER TABLE reservations ADD COLUMN user_id INTEGER REFERENCES users(id)')
+    except sqlite3.OperationalError:
+        # Column already exists
+        pass
     
     # Create Table: Users
     cursor.execute('''
@@ -160,7 +169,7 @@ def serve_index():
 @app.route('/assets/<path:filename>')
 def serve_assets(filename):
     """Serves generated restaurant assets."""
-    return send_from_directory('assets', filename)
+    return send_from_directory('../frontend/assets', filename)
 
 # ==========================================
 # 3. SECURE AUTHENTICATION ENDPOINTS
@@ -291,6 +300,81 @@ def get_current_user():
     return jsonify({"success": False, "user": None}), 200
 
 
+@app.route('/api/users/dashboard', methods=['GET'])
+def get_user_dashboard():
+    """Retrieves current user's profile, booking history, and past order records."""
+    try:
+        user_id = session.get('user_id')
+        if not user_id:
+            return jsonify({"success": False, "error": "Unauthorized. Please log in first."}), 401
+
+        conn = sqlite3.connect(DATABASE_NAME)
+        conn.row_factory = sqlite3.Row
+        cursor = conn.cursor()
+
+        # 1. Fetch user detail
+        cursor.execute('SELECT name, email, phone, role FROM users WHERE id = ?', (user_id,))
+        user_row = cursor.fetchone()
+        if not user_row:
+            conn.close()
+            return jsonify({"success": False, "error": "User not found."}), 404
+
+        user_profile = {
+            "name": user_row["name"],
+            "email": user_row["email"],
+            "phone": user_row["phone"],
+            "role": user_row["role"]
+        }
+
+        # 2. Fetch reservation history
+        cursor.execute('SELECT * FROM reservations WHERE user_id = ? ORDER BY date DESC, time DESC', (user_id,))
+        reservation_rows = cursor.fetchall()
+        reservations_list = []
+        for r in reservation_rows:
+            reservations_list.append({
+                "id": r["id"],
+                "name": r["name"],
+                "email": r["email"],
+                "phone": r["phone"],
+                "guests": r["guests"],
+                "date": r["date"],
+                "time": r["time"],
+                "message": r["message"],
+                "created_at": r["created_at"]
+            })
+
+        # 3. Fetch order history
+        cursor.execute('SELECT * FROM orders WHERE user_id = ? ORDER BY created_at DESC', (user_id,))
+        order_rows = cursor.fetchall()
+        orders_list = []
+        for o in order_rows:
+            orders_list.append({
+                "id": o["id"],
+                "name": o["name"],
+                "email": o["email"],
+                "address": o["address"],
+                "phone": o["phone"],
+                "payment_method": o["payment_method"],
+                "items": json.loads(o["items"]),
+                "total_price": o["total_price"],
+                "coupon_code": o["coupon_code"],
+                "status": o["status"],
+                "created_at": o["created_at"]
+            })
+
+        conn.close()
+        return jsonify({
+            "success": True,
+            "profile": user_profile,
+            "reservations": reservations_list,
+            "orders": orders_list
+        }), 200
+
+    except Exception as e:
+        print(f"Error fetching dashboard data: {str(e)}")
+        return jsonify({"success": False, "error": "Internal server error occurred."}), 500
+
+
 # ==========================================
 # 4. RESERVATIONS API ENDPOINTS
 # ==========================================
@@ -317,12 +401,14 @@ def create_reservation():
             return jsonify({"success": False, "error": "All fields are required except special requests."}), 400
 
         # Save to database
+        user_id = session.get('user_id')  # Active user ID, or NULL if guest booking
+        
         conn = sqlite3.connect(DATABASE_NAME)
         cursor = conn.cursor()
         cursor.execute('''
-            INSERT INTO reservations (name, email, phone, guests, date, time, message)
-            VALUES (?, ?, ?, ?, ?, ?, ?)
-        ''', (name, email, phone, guests, date, time, message))
+            INSERT INTO reservations (user_id, name, email, phone, guests, date, time, message)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        ''', (user_id, name, email, phone, guests, date, time, message))
         
         conn.commit()
         conn.close()

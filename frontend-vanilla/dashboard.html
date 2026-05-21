@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bella Vista - Secure Customer Dashboard. Review table reservations, food orders, and profile details.">
+  <title>Bella Vista | Customer Dashboard</title>
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Link global stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  
+  <style>
+    /* ==========================================
+       DASHBOARD LUXE CORE STYLES
+       ========================================== */
+    body {
+      padding-top: var(--navbar-height);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .dashboard-main {
+      flex-grow: 1;
+      padding: 50px 0;
+    }
+    
+    /* Layout */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+    
+    /* Profile Summary Card */
+    .profile-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(212, 175, 55, 0.15);
+      border-radius: var(--radius-md);
+      padding: 40px 30px;
+      text-align: center;
+      box-shadow: var(--shadow-luxe);
+      position: relative;
+    }
+    
+    .avatar-wrapper {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: var(--gold-translucent);
+      border: 1px solid var(--gold-primary);
+      margin: 0 auto 25px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      color: var(--gold-primary);
+    }
+    
+    .profile-name {
+      font-size: 1.6rem;
+      color: var(--text-white);
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
+    }
+    
+    .profile-role {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--gold-primary);
+      margin-bottom: 30px;
+      display: inline-block;
+      padding: 3px 12px;
+      background: rgba(212, 175, 55, 0.08);
+      border-radius: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+    }
+    
+    .profile-info-group {
+      text-align: left;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding-top: 25px;
+    }
+    
+    .info-item {
+      margin-bottom: 18px;
+    }
+    
+    .info-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    
+    .info-val {
+      font-size: 0.95rem;
+      color: var(--text-cream);
+      font-weight: 500;
+      word-break: break-all;
+    }
+    
+    /* Dashboard Tabs */
+    .dashboard-panel {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.03);
+      border-radius: var(--radius-md);
+      padding: 40px;
+      box-shadow: var(--shadow-luxe);
+      min-height: 500px;
+    }
+    
+    .tab-header {
+      border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+      padding-bottom: 15px;
+      margin-bottom: 35px;
+      display: flex;
+      gap: 30px;
+    }
+    
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      padding-bottom: 12px;
+      position: relative;
+      transition: var(--transition-fast);
+    }
+    
+    .tab-btn:hover {
+      color: var(--text-white);
+    }
+    
+    .tab-btn.active {
+      color: var(--gold-primary);
+    }
+    
+    .tab-btn.active::after {
+      content: '';
+      position: absolute;
+      bottom: -16px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--gold-primary);
+      box-shadow: 0 0 10px var(--gold-primary);
+    }
+    
+    /* Dynamic Tables & Cards */
+    .history-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    
+    .history-table th {
+      background: rgba(8, 8, 10, 0.6);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+      color: var(--gold-primary);
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 1.5px;
+      padding: 15px 20px;
+      font-weight: 600;
+    }
+    
+    .history-table td {
+      padding: 18px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+      font-size: 0.9rem;
+      color: var(--text-cream);
+    }
+    
+    .history-table tr {
+      transition: var(--transition-fast);
+    }
+    
+    .history-table tr:hover td {
+      background: rgba(212, 175, 55, 0.01);
+      color: var(--text-white);
+    }
+    
+    /* Order Items Block */
+    .ordered-items-list {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+    
+    /* Status Badges */
+    .status-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .status-pending {
+      background: rgba(243, 156, 18, 0.15);
+      color: #f39c12;
+      border: 1px solid #f39c12;
+    }
+    
+    .status-preparing {
+      background: rgba(52, 152, 219, 0.15);
+      color: #3498db;
+      border: 1px solid #3498db;
+    }
+    
+    .status-delivered {
+      background: rgba(46, 204, 113, 0.15);
+      color: #2ecc71;
+      border: 1px solid #2ecc71;
+    }
+    
+    .status-cancelled {
+      background: rgba(231, 76, 60, 0.15);
+      color: #e74c3c;
+      border: 1px solid #e74c3c;
+    }
+    
+    /* Empty State overlays */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+    }
+    
+    .empty-state i {
+      font-size: 2.5rem;
+      color: var(--gold-translucent);
+      margin-bottom: 15px;
+    }
+    
+    .empty-state h4 {
+      font-size: 1.3rem;
+      color: var(--text-white);
+      margin-bottom: 6px;
+    }
+    
+    .empty-state p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    
+    /* Responsive details */
+    @media (max-width: 992px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .dashboard-panel {
+        padding: 25px;
+      }
+      
+      .tab-header {
+        gap: 15px;
+      }
+      
+      .tab-btn {
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================================
+       HEADER & NAVIGATION ( Frosted Glass matching theme )
+       ========================================== -->
+  <header class="header scrolled" id="header">
+    <div class="container">
+      <a href="/" class="logo">
+        <span class="logo-main">Bella Vista</span>
+        <span class="logo-sub">Area Clienti</span>
+      </a>
+      
+      <nav class="nav-menu" id="navMenu">
+        <a href="/" class="nav-link"><i class="fas fa-arrow-left" style="margin-right:8px;"></i> Return to Website</a>
+        <a href="#" class="nav-link nav-cta btn-luxe btn-primary" onclick="handleLogout(event)">Sign Out</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       MAIN CONTENT CONTAINER
+       ========================================== -->
+  <main class="dashboard-main">
+    <div class="container">
+      
+      <div class="dashboard-grid">
+        
+        <!-- Column 1: Customer Profile Overview Card -->
+        <div class="profile-card">
+          <div class="avatar-wrapper">
+            <i class="fas fa-user-tie"></i>
+          </div>
+          <h2 class="profile-name font-serif" id="profileName">Loading Guest...</h2>
+          <span class="profile-role" id="profileRole">Gourmet Customer</span>
+          
+          <div class="profile-info-group">
+            <div class="info-item">
+              <div class="info-label">Email Address</div>
+              <div class="info-val" id="profileEmail">...</div>
+            </div>
+            
+            <div class="info-item">
+              <div class="info-label">Contact Phone</div>
+              <div class="info-val" id="profilePhone">...</div>
+            </div>
+            
+            <div class="info-item">
+              <div class="info-label">Saved Main Address</div>
+              <div class="info-val" id="profileAddress">Via dei Calzaiuoli 42, FI</div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Column 2: Interactive Tabs & Panel Summaries -->
+        <div class="dashboard-panel">
+          
+          <!-- Navigation Tabs Header -->
+          <div class="tab-header">
+            <button class="tab-btn active" id="tabReservations" onclick="switchDashboardTab('reservations')">My Table Bookings</button>
+            <button class="tab-btn" id="tabOrders" onclick="switchDashboardTab('orders')">My Gourmet Orders</button>
+          </div>
+          
+          <!-- Tab Section A: My Table Bookings List -->
+          <div id="reservationsSection">
+            <table class="history-table" id="reservationsTable" style="display: none;">
+              <thead>
+                <tr>
+                  <th>Booking ID</th>
+                  <th>Date Scheduled</th>
+                  <th>Time Slot</th>
+                  <th>Number of Guests</th>
+                  <th>Special Requests</th>
+                  <th style="text-align: right;">Status</th>
+                </tr>
+              </thead>
+              <tbody id="reservationsTableBody">
+                <!-- Rendered dynamically -->
+              </tbody>
+            </table>
+            
+            <div class="empty-state" id="reservationsEmpty">
+              <i class="fas fa-calendar-times"></i>
+              <h4 class="font-serif">No Table Reservations Found</h4>
+              <p>You have not secured any dining tables at Bella Vista yet.</p>
+              <a href="/#reserve" class="btn-luxe btn-primary" style="margin-top:20px; display:inline-block; font-size:0.75rem; padding:10px 20px;">Book Dynamic Table Now</a>
+            </div>
+          </div>
+          
+          <!-- Tab Section B: My Food Orders List -->
+          <div id="ordersSection" style="display: none;">
+            <table class="history-table" id="ordersTable" style="display: none;">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Date & Time</th>
+                  <th>Destination Address</th>
+                  <th>Items Ordered</th>
+                  <th>Total Paid</th>
+                  <th>Payment Mode</th>
+                  <th style="text-align: right;">Shipment Status</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTableBody">
+                <!-- Rendered dynamically -->
+              </tbody>
+            </table>
+            
+            <div class="empty-state" id="ordersEmpty">
+              <i class="fas fa-receipt"></i>
+              <h4 class="font-serif">No Placed Food Orders Found</h4>
+              <p>You haven't ordered any gourmet dishes from our digital carta yet.</p>
+              <a href="/#menu" class="btn-luxe btn-primary" style="margin-top:20px; display:inline-block; font-size:0.75rem; padding:10px 20px;">Browse Fine Menu</a>
+            </div>
+          </div>
+          
+        </div>
+        
+      </div>
+      
+    </div>
+  </main>
+
+  <!-- ==========================================
+       FOOTER (matching theme)
+       ========================================== -->
+  <footer class="footer" style="padding: 40px 0 20px 0; margin-top: auto;">
+    <div class="container text-center" style="font-size: 0.8rem; color: var(--text-muted);">
+      <p>&copy; 2026 Bella Vista Ristorante | Secure Customer Portal. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Customer dashboard controller script -->
+  <script src="dashboard.js"></script>
+</body>
+</html>

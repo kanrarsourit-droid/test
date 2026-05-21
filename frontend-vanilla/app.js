@@ -230,7 +230,7 @@ document.addEventListener('DOMContentLoaded', () => {
             profileLink.setAttribute('href', 'admin.html');
             profileLink.innerHTML = '<i class="fas fa-cog" style="color: var(--gold-primary); margin-right: 6px;"></i> Admin Console';
           } else {
-            profileLink.setAttribute('href', '#');
+            profileLink.setAttribute('href', 'dashboard.html');
             profileLink.innerHTML = `<i class="fas fa-user" style="color: var(--gold-primary); margin-right: 6px;"></i> Ciao, ${user.name.split(' ')[0]}`;
           }
           
